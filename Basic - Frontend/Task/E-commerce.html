@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link rel="stylesheet" type="text/css" href="E-Commerce.css">
+  <title>E-Commerce</title>
+</head>
+<body>
+  <h1 class="heading">JETS</h1>
+  <div id="products"></div>
+  <h1 class="heading">Cart</h1>
+  <div id="cartItems"></div>
+  <h1 id="total" class="heading">Total: $0</h1>
+
+  
+  <div class="calcus">
+    <h1>BILL CALCULATION</h1>
+    <input type="number" name="" id="item-price" placeholder="Enter Price.." style="font-family: verdana; font-weight: 900; color: red;">
+    <button class="add-price" onclick="addprice()">Add List</button>
+    <button class="calc-price" id="calc-price" onclick="totalPrice()">Total</button><br>
+    <h3 id="price-list"></h3>
+    <h2 id="totalbill" style="color: green;"></h2>
+  </div>
+
+<script src="E-Commerce.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/index.css">
+    <title>CRMNDL DASHBOARD</title>
+</head>
+<body class="body">
+    <section>
+        <div class="dashboard-navbar">
+            <p class="dashboard-title">CRMNDL DASHBOARD</p>
+            <p id="navUsername"></p>
+            <a href="index.html"><button id="logoutButton">Logout</button></a>
+        </div>
+
+        <div class="content">
+            <h2>Welcome to the CRMNDL Dashboard!</h2>
+            <a href="attendance.html"><button class="attendance-button">Take Attendance</button></a>
+            <div class="attendance-summary">
+                <div class="total-attendance">
+                    <h3>Total Attendance: <span id="attendanceCount">0</span></h3>
+                </div>
+                <div class="present-attendance">
+                    <h3>Present Attendance: <span id="presentCount">0</span></h3>
+                </div>
+                <div class="absent-attendance">
+                    <h3>Absent Attendance: <span id="absentCount">0</span></h3>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="student-section">
+    <div class="student-details">
+        <h1>Student Details</h1>
+
+        <div id="student-list"></div>
+
+        <div id="student-info">
+            <h2>Select a student</h2>
+            <p>Click any student card to view full details.</p>
+        </div>
+    </div>
+</section>
+</body>
+<script>
+        const username = sessionStorage.getItem("username");
+        const navUsername = document.getElementById("navUsername");
+
+        if (username) {
+            navUsername.innerHTML = "<i class=\"fa-solid fa-user\"></i> " + username;
+        }
+
+        const studentList = document.getElementById("student-list");
+        const studentInfo = document.getElementById("student-info");
+
+        fetch("./students.json")
+            .then(response => response.json())
+            .then(students => {
+                let cardsHTML = "";
+
+                for (let i = 0; i < students.length; i++) {
+                    cardsHTML += `
+                        <div class="student-name-card" onclick="showStudentDetails(${i})">
+                            <h3>${students[i].name}</h3>
+                        </div>
+                    `;
+                }
+
+                studentList.innerHTML = cardsHTML;
+
+                window.studentData = students;
+            })
+            .catch(error => {
+                studentList.innerHTML = "<p>Unable to load students.</p>";
+                console.error(error);
+            });
+
+        function showStudentDetails(index) {
+            const student = window.studentData[index];
+
+            studentInfo.innerHTML = `
+                <div class="student-full-card">
+                    <h2>${student.name}</h2>
+                    <p><strong>Roll No:</strong> ${student.rollNo}</p>
+                    <p><strong>Course Enrolled:</strong> ${student.course}</p>
+                    <p><strong>Graduation:</strong> ${student.graduation}</p>
+                </div>
+            `;
+        }
+
+        const attendanceCount = document.getElementById("attendanceCount");
+        const presentCount = document.getElementById("presentCount");
+        const absentCount = document.getElementById("absentCount");
+
+        const summaryData = JSON.parse(localStorage.getItem("attendanceSummary"));
+
+        if (summaryData) {
+            attendanceCount.textContent = summaryData.total;
+            presentCount.textContent = summaryData.present;
+            absentCount.textContent = summaryData.absent;
+        }
+</script>   
+</html>

@@ -1,0 +1,94 @@
+body{
+      font-family: Verdana;
+      background-color: #4a4a4a;
+    }
+    .heading{
+      display: flex;
+      justify-content: center;
+      color: white;
+    }
+    #products{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      background-color: #f2f2f2;
+      padding: 15px;
+      background-image: url(logo.jpg);
+      backdrop-filter: blur(10px);
+      position: relative;
+      background-size: cover;
+      background-attachment: fixed;
+      justify-content: center;
+    }
+    .card{
+      height: 300px;
+      width: 300px;
+      background-color: rgba(0, 0, 0, 0.6);
+      border: 1px solid white;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 6px 20px rgba(0, 0, 0, 0.19);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover{
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 40px 50px rgba(0, 0, 0, 0.32), 0 8px 18px rgba(0, 0, 0, 0.38);
+    }
+    .image{
+      height: 150px;
+      width: 150px;
+      object-fit: contain;
+    }
+    .buy-now, .add-price, .calc-price{
+      background-color: #f4a261;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .add-price, .calc-price{
+      color: black;
+      font-size: 13px;
+      font-weight: 700;
+      width: 100px;
+    }
+    .item, .price{
+      font-weight: 700;
+      margin: 10px;
+      color: white;
+    }
+    #cartItems{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+      justify-content: center;
+      background: black;
+      color: white;
+    }
+    .featured{
+      border: 5px solid white;
+    }
+    .calcus{
+      height: auto;
+      width: 100%;
+      padding: 10px;
+      background-color: grey;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    #item-price{
+      border: none;
+      width: 200px;
+      padding: 10px;
+    }
+    h2,h3{
+      margin: 0;
+    }

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<title>Booking Ticket</title>
+	<style type="text/css">
+		body{
+			padding: 0;
+			margin: 0;
+			font-family: Verdana;
+			background-color: #f0f0f0;
+		}
+		.booking{
+			width: 98.6%;
+			height: auto;
+			background-color: #a3a2a2;
+			padding: 10px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 15px;
+		}
+		#alerts{
+			width: 98.6%;
+			height: auto;
+			background-color: #a3b2a2;
+			padding: 10px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 15px;
+		}
+		.movie-1{
+			width: 30%;
+			height: 200px;
+			background-color: white;
+			margin: 10px 0;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			border-radius: 10px;
+			box-shadow: 0 0 20px rgba(0,0,0,0.15);
+			transition: transform 0.3s, box-shadow 0.3s;
+		}
+		.movie-1:hover{
+			transform: translateY(-8px) scale(1.02);
+		}
+		button, .add{
+			padding: 12px 20px;
+			width: 80%;
+			background-color: #666;
+			border-radius: 8px;
+			border: none;
+			color: white;
+			font-weight: 900;
+			font-size: 15px;
+			cursor: pointer;
+		}
+		.add{
+			width: 30%;
+		}
+		button:hover{
+			background-color: #444;
+		}
+		.top-box{
+			display: flex;
+			gap: 10px;
+			justify-content: center;
+			margin-bottom: 20px;
+		}
+
+		.rest-block{
+			height: auto;
+			background-color: pink;
+		}
+		.head{
+			display: flex;
+			justify-content: center;
+			align-content: center;
+		}
+		.notification{
+			background-color: lightgreen;
+			padding: 20px;
+			border-radius: 10px;
+			border: 2px solid green;
+		}
+		</style>
+</head>
+<body>
+	<h1 class="head">MOVIE TICKETS</h1>
+	<div class="top-box">
+		<input type="text" id="movieInput" placeholder="Enter movie name">
+		<button onclick="addMovie()" class="add">Add Movie</button>
+	</div>
+
+	<div class="booking" id="movieContainer"></div>
+	<div id="alerts">
+		
+	</div>
+
+<script type="text/javascript">
+
+	const allMovies = [];
+
+	function addMovie() {
+		const ip = document.getElementById("movieInput");
+		const mvn = ip.value.trim();
+		const mvc = document.getElementById("movieContainer");
+		allMovies.push(mvn);
+		const movieCard = document.createElement("div");
+			movieCard.className = "movie-1";
+			movieCard.innerHTML = `
+				<h1>${mvn}</h1>
+				<button onclick="bookTicket('${mvn}')">BOOK TICKET</button>
+			`;
+			movieContainer.appendChild(movieCard);
+			ip.value = "";
+	}
+
+	const bmovie = [];
+	function bookTicket(mvn) {
+		if (bmovie.includes(mvn)) {
+		alert(mvn + " is already booked");
+		return;
+	}
+		const oldmovies = bmovie.filter(movie => movie !== mvn);
+		const order = [mvn, ...oldmovies];
+		bmovie.length = 0;
+		bmovie.push(...order);
+		showNotification();
+	}
+
+	function showNotification() {
+		const alerts = document.getElementById("alerts");
+		const [latestMovie, ...restMovies] = bmovie;
+		alerts.innerHTML = `
+			<div class="notification">
+				<h3>Latest Movie Ticket Booked</h3>
+				<p><strong>${latestMovie}</strong></p>
+			</div>
+			<div class="notification">
+				<h3>Previous Bookings</h3>
+				<p>${restMovies.length ? restMovies.join(",") : "No previous bookings"}</p>
+			</div>
+		`;
+	}
+</script>
+</body>
+</html>

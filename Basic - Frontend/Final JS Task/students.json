@@ -1,0 +1,38 @@
+[
+  {
+    "name": "A SAI SESHU",
+    "rollNo": "CRM001",
+    "course": "B.Tech CSE",
+    "graduation": "2026"
+  },
+  {
+    "name": "Y SIVA DATTU",
+    "rollNo": "CRM002",
+    "course": "B.Tech CSE",
+    "graduation": "2026"
+  },
+  {
+    "name": "K MANIKANTA",
+    "rollNo": "CRM003",
+    "course": "B.Tech CSE",
+    "graduation": "2026"
+  },
+  {
+    "name": "K SAI GANESH",
+    "rollNo": "CRM004",
+    "course": "B.Tech CSE",
+    "graduation": "2026"
+  },
+  {
+    "name": "M KUSUMA DEVI",
+    "rollNo": "CRM005",
+    "course": "MCA",
+    "graduation": "2026"
+  },
+  {
+    "name": "P HEM TRINADH",
+    "rollNo": "CRM006",
+    "course": "B.Tech CSE",
+    "graduation": "2026"
+  }
+]

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/attendance.css">
+    <title>Attendance Portal</title>
+</head>
+<body>
+    <section class="attendance-section">
+        <div class="attendance-container">
+            <h1>Take Attendance</h1>
+
+            <table class="attendance-table">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Student Name</th>
+                        <th>Roll No</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="student-list"></tbody>
+            </table>
+
+            <button id="submitAttendance">Submit Attendance</button>
+        </div>
+    </section>
+
+    <script>
+        const studentList = document.getElementById("student-list");
+        const submitAttendance = document.getElementById("submitAttendance");
+
+        fetch("./students.json")
+            .then(response => response.json())
+            .then(students => {
+                let rows = "";
+
+                for (let i = 0; i < students.length; i++) {
+                    rows += `
+                        <tr>
+                            <td>${i + 1}</td>
+                            <td>${students[i].name}</td>
+                            <td>${students[i].rollNo}</td>
+                            <td>
+                                <select class="attendance-status" data-roll="${students[i].rollNo}" data-name="${students[i].name}">
+                                    <option value="Present">Present</option>
+                                    <option value="Absent">Absent</option>
+                                </select>
+                            </td>
+                        </tr>
+                    `;
+                }
+
+                studentList.innerHTML = rows;
+            });
+
+        submitAttendance.addEventListener("click", function () {
+            const allStatus = document.querySelectorAll(".attendance-status");
+            let attendanceData = [];
+            let presentCount = 0;
+            let absentCount = 0;
+
+            for (let i = 0; i < allStatus.length; i++) {
+                const status = allStatus[i].value;
+
+                attendanceData.push({
+                    name: allStatus[i].dataset.name,
+                    rollNo: allStatus[i].dataset.roll,
+                    status: status
+                });
+
+                if (status === "Present") {
+                    presentCount++;
+                } else {
+                    absentCount++;
+                }
+            }
+
+            const summary = {
+                total: attendanceData.length,
+                present: presentCount,
+                absent: absentCount
+            };
+
+            localStorage.setItem("attendanceData", JSON.stringify(attendanceData));
+            localStorage.setItem("attendanceSummary", JSON.stringify(summary));
+
+            alert("Attendance submitted successfully!");
+            window.location.href = "dashboard.html";
+        });
+    </script>
+</body>
+</html>

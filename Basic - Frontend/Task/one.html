@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>JS</title>
+	<style type="text/css">
+		#f{
+			border: none;
+			border-bottom: 2px solid black;
+		}
+		button{
+			padding: 12px;
+			border: none;
+			background-color: blue;
+			color: white;
+			border-radius: 8px;
+		}
+		#list{
+			font-size: 30px;
+		}
+	</style>
+</head>
+<body>
+	<ol id="list">
+		<li>Mango</li>
+		<li>Apple</li>
+		<li>Grape</li>
+	</ol>
+	<input type="text" name="fruit" id="f">&nbsp&nbsp&nbsp<button onclick="add()">ADD</button><br><br>
+	<button onclick="res()">Get Details</button>
+</body>
+<script type="text/javascript">
+// function add(){
+// 	document.getElementById('list').innerHTML += "<li>" + document.getElementById('f').value + "</li>"
+// }
+
+// function intro(city, state) {
+// 	console.log("Hi I am " + this.name + " from " + city + " in " + state);
+// }
+// const person = {
+// 	name : "seshu"
+// }
+
+// function res() {
+// 	const details = intro.bind(person,"Kakinada","Andhra Pradesh")
+// 	details.call()
+// }
+
+let nam = "Sai";
+function out() {
+	let nam ="gana"
+	const person = {
+		name: "seshu",
+		normalFunction: function (){
+			console.log(nam);
+		},
+		arr: () => {
+			console.log(this.nam);
+		}
+	};
+	person.normalFunction();
+	person.arr();
+}
+out.call({nam});
+
+const person = {
+		name: "Surya",
+		normalFunction: function (){
+			console.log(this.name);
+		},
+		normal: function (){
+			const arr = () => {
+				console.log(this.name);
+			}
+			arr();
+		}
+	};
+	person.normalFunction();
+	person.normal();
+</script>
+</html>
